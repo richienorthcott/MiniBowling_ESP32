@@ -232,6 +232,10 @@ bool Game::replayFrame(){
     return false;//nothing to clear
 }
 
+
+
+
+
 bool Game::sendToPrinter(){
 
     Serial.println("================================================================================");
@@ -261,4 +265,28 @@ bool Game::sendToPrinter(){
     Serial.println("================================================================================");
     
     return false;
+}
+
+bool Game::HTMLresults(){
+    Serial.print("num players:");Serial.println(numPlayers + 1);
+    Serial.print("num frames:");Serial.println(numFrames + 1);
+    
+    for(uint8_t j=0; j<10; j++){
+        Player::FrameScore frameResult = players[0].getScore(j);
+        Serial.print("Frame:");
+        Serial.print(j + 1);
+        Serial.print(" P1:");
+        Serial.print(frameResult.throw1Points);
+        Serial.print(" P2:");
+        Serial.print(frameResult.throw2Points);
+        Serial.print(" total:");
+        Serial.print(frameResult.totalPoints);
+        Serial.print(" status:");
+        Serial.print(frameResult.status);    
+        Serial.println();
+    }    
+    Serial.print("TOTAL:");
+    Serial.println(players[0].getTotal(numFrames));
+
+    return true;
 }

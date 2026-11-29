@@ -11,9 +11,9 @@ class Game{
             GAMEOVER
         };
     
-        GamePose currentPose = GamePose::INIT;
-            
-        Game(LiquidCrystal_I2C* lcd);                         
+        GamePose currentPose = GamePose::INIT;            
+        Game(LiquidCrystal_I2C* lcd);                             
+        
         void init();                                    //initialises a new game for up to 8 players
         
         void changePlayerCount();                       //increments the palyer count
@@ -27,8 +27,11 @@ class Game{
         bool replayFrame();                             //deletes the last played frame
         
         bool sendToPrinter();                           //sends scoresheet to printer
+        bool HTMLresults();
+
 
         Player::ScoreType submitScore(bool isThrowOne, uint8_t score);        
+
 
         uint8_t numPlayers = 0;                         //this is zero indexed, so 0 means 1
         uint8_t numFrames = 9;                          //this is zero indexed, so 0 means 1                
