@@ -61,6 +61,16 @@ void LaneLighting::strike(){
     _currentMode = LIGHTINGMODE::STRIKE;
 }
 
+void LaneLighting::spare(){
+    chaseIndex = 0;
+    timeout = 0;
+    fill_solid(leds, LANE_PIXEL_COUNT, CRGB::Black);
+    FastLED.show();
+    FastLED.setBrightness(LANE_PIXELS_INTENSITY2);
+    _currentMode = LIGHTINGMODE::SPARE;
+}
+
+
 void LaneLighting::rainbowAnim(){
     chaseIndex = 0;    
     FastLED.setBrightness(LANE_PIXELS_INTENSITY1);
@@ -114,6 +124,23 @@ void LaneLighting::heartbeat(){
             if(chaseIndex ==0){
                 for(uint8_t i=0;i<LANE_PIXEL_COUNT;i++){
                     random8() < 50 ? leds[i] = CRGB::White : leds[i] = CRGB::Black;                    
+                }  
+                FastLED.show();
+            }
+            chaseIndex += 1 ;
+            
+            //show the effect every 2 frames
+            if(chaseIndex==2)chaseIndex=0;
+            timeout +=1;
+            if(timeout == 120){
+                FastLED.setBrightness(LANE_PIXELS_INTENSITY1);
+                solidRed();
+            }           
+            break;
+        case LIGHTINGMODE::SPARE:
+            if(chaseIndex ==0){
+                for(uint8_t i=0;i<LANE_PIXEL_COUNT;i++){
+                    random8() < 50 ? leds[i] = CRGB::Green : leds[i] = CRGB::Black;                    
                 }  
                 FastLED.show();
             }

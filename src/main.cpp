@@ -61,29 +61,31 @@ void loop() {
         result = controlPanel.showPinsetterStatus(machineState);
         
         uint8_t score;
-        Player::ScoreType frameResult; 
+  
 
         switch(machineState){                                    
             case Pinsetter::PinsetterPose::SWEEPUP:
+                score = scoring.displayPins(true);
+                break;
             case Pinsetter::PinsetterPose::SWEEPUPTOGUARD:                
                 //update the pindicator LEDs
-                score = scoring.displayPins(true);       
-                break;                        
-            
-            case Pinsetter::PinsetterPose::READPINSDROPPED:
-                //called after throw 1    
-                
                 score = scoring.displayPins(true);
                 frameResult = controlPanel.submitPins(score, true);
+                if(frameResult == Player::ScoreType::STRIKE) laneLighting.strike();
+                break;                        
+            case Pinsetter::PinsetterPose::READPINSDROPPED:
                 result = pinsetter.continuefromThrowOne(frameResult == Player::ScoreType::STRIKE);
-                if(frameResult == Player::ScoreType::STRIKE) laneLighting.strike();           
                 break;
             
             case Pinsetter::PinsetterPose::READTHROWTWO:
                 //called after throw 2
                 score = scoring.displayPins(false); 
-                result = controlPanel.submitPins(score, false);
+  
+                frameResult = controlPanel.submitPins(score, false);
+                if(frameResult == Player::ScoreType::SPARE) laneLighting.spare(); 
+  
                 result = pinsetter.continuefromThrowTwo();
+    
                 break;
         }
         

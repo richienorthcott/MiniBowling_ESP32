@@ -28,6 +28,7 @@ ControlPanel controlPanel(&lcd);                            //instance of projec
 Scoring scoring(&pinSensors, &ledmatrixdriver);             //instance of project's pin reading and pin display functions, using the PCF8575 and HT16K33 I2C devices
 
 hw_timer_t *heartbeat = NULL;                               //ESP32 timer instance
+Player::ScoreType frameResult;
 
 //these boolean flags are set by the interrupt handlers
 volatile bool flag_updateHeartbeat, flag_btn_home, flag_btn_reset, flag_btn_select1, flag_btn_select2, flag_btn_select3, flag_ballSense, flag_ballSpeed, flag_pinSense, flag_homeSense, flag_maintenance_on, flag_maintenance_off = false;

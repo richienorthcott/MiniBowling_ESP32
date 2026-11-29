@@ -17,7 +17,8 @@ class LaneLighting{
             CHASEGREEN,
             CHASERAINBOW,
             CHASELAVA,
-            STRIKE
+            STRIKE,
+            SPARE
         };        
 
         //static states
@@ -32,7 +33,7 @@ class LaneLighting{
         void rainbowAnim();
         void lavaAnim();
         void wipeGreen();        
-
+        void spare();
     private:                
         CRGB* leds;
         LIGHTINGMODE _currentMode = LIGHTINGMODE::STATIC;
